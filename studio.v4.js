@@ -1,6 +1,8 @@
 (() => {
   'use strict';
 
+  const i18n = window.BarryI18n;
+
   const header = document.getElementById('site-header');
   const heroSection = document.getElementById('hero-section');
   const heroCanvas = document.getElementById('hero-canvas');
@@ -25,9 +27,258 @@
   const magneticEls = document.querySelectorAll('[data-magnetic]');
   const customCursor = document.getElementById('custom-cursor');
   const customCursorLabel = document.getElementById('custom-cursor-label');
+  const metaDescription = document.getElementById('meta-description');
+  const sealTextPath = document.getElementById('seal-text-path');
+  const marqueeGroups = document.querySelectorAll('[data-marquee-group]');
+  const langSwitchers = Array.from(document.querySelectorAll('[data-lang-switcher]'));
+  const mobileLangBar = document.getElementById('mobile-lang-bar');
+  const whatsappLinks = document.querySelectorAll('[data-whatsapp-link]');
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  let activeLang = i18n ? i18n.resolveInitialLanguage() : 'en';
+  let activePillarIdx = 0;
+
+  /* ------------------------------------------------------------------
+     0. Internationalization Engine (Auto-Detect, Switcher, WhatsApp)
+     ------------------------------------------------------------------ */
+  const getNestedValue = (obj, path) => {
+    return path.split('.').reduce((acc, part) => (acc != null ? acc[part] : undefined), obj);
+  };
+
+  const renderMarquee = (items) => {
+    if (!Array.isArray(items) || marqueeGroups.length === 0) return;
+    marqueeGroups.forEach((group) => {
+      group.textContent = '';
+      items.forEach((item) => {
+        const span = document.createElement('span');
+        span.className = 'marquee-item';
+        if (item.strong) {
+          const strong = document.createElement('strong');
+          strong.textContent = item.text;
+          span.appendChild(strong);
+        } else {
+          span.appendChild(document.createTextNode(item.text));
+        }
+        const sep = document.createElement('span');
+        sep.className = 'marquee-sep';
+        span.appendChild(sep);
+        group.appendChild(span);
+      });
+    });
+  };
+
+  const syncActivePillarDiagram = () => {
+    if (!i18n) return;
+    const dict = i18n.TRANSLATIONS[activeLang] || i18n.TRANSLATIONS[i18n.DEFAULT_LANG];
+    const pillar = dict.philosophy.pillars[activePillarIdx] || dict.philosophy.pillars[0];
+    if (!pillar) return;
+
+    pillarRows.forEach((row) => {
+      row.classList.toggle('is-active', Number(row.getAttribute('data-pillar')) === activePillarIdx);
+    });
+    diagramSvgs.forEach((svg) => {
+      svg.classList.toggle('is-active', Number(svg.getAttribute('data-diagram')) === activePillarIdx);
+    });
+
+    if (diagramIndex) diagramIndex.textContent = pillar.index;
+    if (diagramTitle) diagramTitle.textContent = pillar.title;
+    if (diagramCaption) diagramCaption.textContent = pillar.desc;
+  };
+
+  const closeAllLangMenus = () => {
+    langSwitchers.forEach((sw) => {
+      const trigger = sw.querySelector('[data-lang-trigger]');
+      const menu = sw.querySelector('[data-lang-menu]');
+      if (trigger) trigger.setAttribute('aria-expanded', 'false');
+      if (menu) menu.classList.remove('is-open');
+    });
+  };
+
+  const buildLanguageControls = () => {
+    if (!i18n) return;
+
+    // Populate dropdown menus (Desktop + Mobile Header)
+    langSwitchers.forEach((sw) => {
+      const trigger = sw.querySelector('[data-lang-trigger]');
+      const menu = sw.querySelector('[data-lang-menu]');
+      if (!trigger || !menu) return;
+
+      menu.textContent = '';
+      i18n.LANG_META.forEach((langInfo) => {
+        const li = document.createElement('li');
+        li.setAttribute('role', 'none');
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'lang-option';
+        btn.setAttribute('role', 'option');
+        btn.setAttribute('data-lang-select', langInfo.code);
+        btn.setAttribute('aria-selected', String(langInfo.code === activeLang));
+
+        const codeSpan = document.createElement('span');
+        codeSpan.className = 'lang-option__code';
+        codeSpan.textContent = langInfo.label;
+
+        const nameSpan = document.createElement('span');
+        nameSpan.className = 'lang-option__name';
+        nameSpan.textContent = langInfo.nativeName;
+
+        btn.appendChild(codeSpan);
+        btn.appendChild(nameSpan);
+
+        btn.addEventListener('click', () => {
+          setLanguage(langInfo.code, true);
+          closeAllLangMenus();
+        });
+
+        li.appendChild(btn);
+        menu.appendChild(li);
+      });
+
+      trigger.addEventListener('click', (event) => {
+        event.stopPropagation();
+        const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+        closeAllLangMenus();
+        if (!isOpen) {
+          trigger.setAttribute('aria-expanded', 'true');
+          menu.classList.add('is-open');
+        }
+      });
+    });
+
+    // Populate compact inline language bar inside mobile drawer
+    if (mobileLangBar) {
+      mobileLangBar.textContent = '';
+      i18n.LANG_META.forEach((langInfo) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'mobile-lang-btn';
+        btn.setAttribute('data-lang-select', langInfo.code);
+        btn.setAttribute('aria-pressed', String(langInfo.code === activeLang));
+        btn.textContent = langInfo.label;
+        btn.addEventListener('click', () => {
+          setLanguage(langInfo.code, true);
+        });
+        mobileLangBar.appendChild(btn);
+      });
+    }
+
+    document.addEventListener('click', (event) => {
+      const clickedInside = langSwitchers.some((sw) => sw.contains(event.target));
+      if (!clickedInside) closeAllLangMenus();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeAllLangMenus();
+    });
+  };
+
+  const applyLanguage = (langCode) => {
+    if (!i18n) return;
+    const normalized = i18n.SUPPORTED_LANGS.includes(langCode) ? langCode : i18n.DEFAULT_LANG;
+    activeLang = normalized;
+
+    const dict = i18n.TRANSLATIONS[normalized];
+
+    // Update document lang, title & meta description
+    document.documentElement.setAttribute('lang', dict.lang);
+    document.title = dict.meta.title;
+    if (metaDescription) {
+      metaDescription.setAttribute('content', dict.meta.description);
+    }
+
+    // Update plain-text i18n bindings
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      const val = getNestedValue(dict, key);
+      if (typeof val === 'string') {
+        el.textContent = val;
+      }
+    });
+
+    // Update rich inline-italic i18n bindings (trusted static dictionary)
+    document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-html');
+      const val = getNestedValue(dict, key);
+      if (typeof val === 'string') {
+        el.innerHTML = val;
+      }
+    });
+
+    // Update aria-labels
+    document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-aria');
+      const val = getNestedValue(dict, key);
+      if (typeof val === 'string') {
+        el.setAttribute('aria-label', val);
+      }
+    });
+
+    // Update custom cursor contextual labels
+    document.querySelectorAll('[data-i18n-cursor]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-cursor');
+      const val = getNestedValue(dict, key);
+      if (typeof val === 'string') {
+        el.setAttribute('data-cursor', val);
+      }
+    });
+
+    // Update menu toggle aria-label according to open/closed state
+    if (menuToggle) {
+      const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-label', isOpen ? dict.a11y.menuClose : dict.a11y.menuOpen);
+    }
+
+    // Update rotating circular seal SVG textPath
+    if (sealTextPath && dict.hero.sealText) {
+      sealTextPath.textContent = dict.hero.sealText;
+    }
+
+    // Update kinetic marquee items
+    renderMarquee(dict.marquee);
+
+    // Sync active Philosophy diagram metadata
+    syncActivePillarDiagram();
+
+    // Dynamically update EVERY WhatsApp link with language-matched URL-encoded message
+    const waUrl = i18n.buildWhatsAppUrl(normalized);
+    whatsappLinks.forEach((link) => {
+      link.setAttribute('href', waUrl);
+    });
+
+    // Update switcher active states
+    document.querySelectorAll('[data-lang-active-code]').forEach((codeEl) => {
+      codeEl.textContent = normalized.toUpperCase();
+    });
+
+    document.querySelectorAll('[data-lang-select]').forEach((btn) => {
+      const isCurrent = btn.getAttribute('data-lang-select') === normalized;
+      btn.classList.toggle('is-active', isCurrent);
+      if (btn.getAttribute('role') === 'option') {
+        btn.setAttribute('aria-selected', String(isCurrent));
+      } else {
+        btn.setAttribute('aria-pressed', String(isCurrent));
+      }
+    });
+  };
+
+  const setLanguage = (langCode, persist) => {
+    if (!i18n) return;
+    const normalized = i18n.SUPPORTED_LANGS.includes(langCode) ? langCode : i18n.DEFAULT_LANG;
+    if (persist) {
+      try {
+        window.localStorage.setItem(i18n.STORAGE_KEY, normalized);
+      } catch (_) {
+        // Ignore storage errors in restricted environments
+      }
+    }
+    applyLanguage(normalized);
+  };
+
+  buildLanguageControls();
+  applyLanguage(activeLang);
 
   /* ------------------------------------------------------------------
      1. Hero Masked Typography & Fold Entrance
@@ -98,7 +349,6 @@
         const cx = width * (0.64 + (mouseX - 0.5) * 0.08);
         const cy = height * (0.48 + (mouseY - 0.5) * 0.06);
 
-        // Subtle concentric architectural arcs responding gently to pointer
         const radii = [160, 270, 390, 520];
         radii.forEach((r, idx) => {
           const drift = Math.sin(time + idx * 0.9) * 8;
@@ -109,7 +359,6 @@
           ctx.stroke();
         });
 
-        // Two delicate intersecting axis hairlines through focal center
         ctx.beginPath();
         ctx.moveTo(cx, 0);
         ctx.lineTo(cx, height);
@@ -119,7 +368,6 @@
         ctx.lineWidth = 1;
         ctx.stroke();
 
-        // Small architectural node points on orbital rings
         for (let i = 0; i < 4; i++) {
           const angle = time * (0.45 + i * 0.14) + i * 1.6;
           const radius = radii[i];
@@ -135,7 +383,6 @@
         rafId = window.requestAnimationFrame(drawArchitecturalField);
       };
 
-      // Pause animation when Hero leaves viewport to keep CPU near 0%
       const heroVisObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
@@ -202,14 +449,8 @@
      5. Interactive Philosophy Pillars -> Live Geometric Diagram Switch
      ------------------------------------------------------------------ */
   const activatePillar = (row) => {
-    const idx = Number(row.getAttribute('data-pillar'));
-    pillarRows.forEach((r) => r.classList.toggle('is-active', r === row));
-    diagramSvgs.forEach((svg) => {
-      svg.classList.toggle('is-active', Number(svg.getAttribute('data-diagram')) === idx);
-    });
-    if (diagramIndex) diagramIndex.textContent = row.getAttribute('data-index') || '';
-    if (diagramTitle) diagramTitle.textContent = row.getAttribute('data-title') || '';
-    if (diagramCaption) diagramCaption.textContent = row.getAttribute('data-caption') || '';
+    activePillarIdx = Number(row.getAttribute('data-pillar')) || 0;
+    syncActivePillarDiagram();
   };
 
   pillarRows.forEach((row) => {
@@ -383,8 +624,11 @@
      ------------------------------------------------------------------ */
   const setDrawerOpen = (isOpen) => {
     if (!menuToggle || !mobileDrawer) return;
+    const dict = i18n ? i18n.TRANSLATIONS[activeLang] : null;
     menuToggle.setAttribute('aria-expanded', String(isOpen));
-    menuToggle.setAttribute('aria-label', isOpen ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
+    if (dict) {
+      menuToggle.setAttribute('aria-label', isOpen ? dict.a11y.menuClose : dict.a11y.menuOpen);
+    }
     mobileDrawer.classList.toggle('is-open', isOpen);
     mobileDrawer.setAttribute('aria-hidden', String(!isOpen));
     document.body.classList.toggle('drawer-open', isOpen);
@@ -392,6 +636,7 @@
 
   if (menuToggle && mobileDrawer) {
     menuToggle.addEventListener('click', () => {
+      closeAllLangMenus();
       setDrawerOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
     });
     drawerLinks.forEach((link) => link.addEventListener('click', () => setDrawerOpen(false)));
