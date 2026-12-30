@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barry Agency — Presença Digital Selecionada</title>
+  <meta
+    name="description"
+    content="Selecionamos negócios com potencial para elevar a sua presença digital. Landing pages minimalistas, rápidas e focadas em conversão direta no WhatsApp."
+  />
+  <meta name="theme-color" content="#0A0A0C" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Barry Agency" />
+  <meta property="og:locale" content="pt_MZ" />
+  <meta property="og:title" content="Barry Agency — Presença Digital Selecionada" />
+  <meta
+    property="og:description"
+    content="Trabalhamos com um número limitado de projetos de cada vez, criando páginas minimalistas e rápidas para empresas que já se destacam pela qualidade."
+  />
+  <meta property="og:image" content="/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Barry Agency — Presença Digital Selecionada" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Barry Agency — Presença Digital Selecionada" />
+  <meta
+    name="twitter:description"
+    content="Landing pages minimalistas e rápidas para empresas selecionadas, focadas em autoridade e conversão no WhatsApp."
+  />
+  <meta name="twitter:image" content="/og-image.png" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- Google Fonts: Cormorant Garamond (Display Serif) & Inter (Editorial Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Progressive enhancement class before paint -->
+  <script>
+    document.documentElement.classList.add('js-enabled');
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "Barry Agency",
+      "description": "Agência boutique focada na criação de landing pages minimalistas, rápidas e orientadas à conversão no WhatsApp para negócios selecionados.",
+      "telephone": "+258855495166",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+258855495166",
+        "contactType": "sales",
+        "availableLanguage": ["Portuguese"]
+      }
+    }
+  </script>
+</head>
+<body id="topo">
+  <a href="#conteudo-principal" class="skip-link">Saltar para o conteúdo</a>
+
+  <!-- 1. HEADER -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#topo" class="brand" aria-label="Barry Agency — Início" id="brand-logo">
+        <span class="brand__monogram" aria-hidden="true">
+          <svg width="16" height="18" viewBox="0 0 16 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M2.5 1.5H9.2C11.6 1.5 13.2 2.85 13.2 4.95C13.2 6.65 12.15 7.8 10.55 8.3C12.55 8.75 13.8 10.2 13.8 12.25C13.8 14.85 11.8 16.5 8.85 16.5H2.5V1.5Z"
+              stroke="currentColor"
+              stroke-width="1.15"
+            />
+            <line x1="2.5" y1="8.6" x2="10.3" y2="8.6" stroke="currentColor" stroke-width="1.05" />
+          </svg>
+        </span>
+        <span class="brand__name">Barry Agency</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navegação principal">
+        <ul class="nav-links">
+          <li><a href="#filosofia" class="nav-link" id="nav-filosofia">Filosofia</a></li>
+          <li><a href="#servicos" class="nav-link" id="nav-servicos">Serviços</a></li>
+          <li><a href="#processo" class="nav-link" id="nav-processo">Processo</a></li>
+        </ul>
+        <a
+          href="https://wa.me/258855495166?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20a%20Barry%20Agency."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--outline"
+          id="header-whatsapp-cta"
+        >
+          Falar no WhatsApp
+        </a>
+      </nav>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-label="Abrir menu de navegação"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <span class="menu-toggle__bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="Navegação móvel" aria-hidden="true">
+    <ul class="mobile-drawer__list">
+      <li>
+        <a href="#filosofia" class="mobile-drawer__link" data-drawer-link>
+          Filosofia
+          <span>01</span>
+        </a>
+      </li>
+      <li>
+        <a href="#servicos" class="mobile-drawer__link" data-drawer-link>
+          Serviços
+          <span>02</span>
+        </a>
+      </li>
+      <li>
+        <a href="#processo" class="mobile-drawer__link" data-drawer-link>
+          Processo
+          <span>03</span>
+        </a>
+      </li>
+    </ul>
+    <a
+      href="https://wa.me/258855495166?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20a%20Barry%20Agency."
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn btn--solid mobile-drawer__cta"
+      id="mobile-whatsapp-cta"
+    >
+      Falar no WhatsApp
+      <svg class="btn__icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.25" />
+      </svg>
+    </a>
+  </nav>
+
+  <main id="conteudo-principal">
+    <!-- 2. HERO SECTION -->
+    <section class="hero section section--no-border" aria-labelledby="hero-title">
+      <div class="container hero-frame">
+        <div class="hero-content">
+          <p class="eyebrow hero-eyebrow reveal">Barry Agency</p>
+
+          <h1 class="display-title hero-title reveal reveal-delay-1" id="hero-title">
+            Selecionamos negócios com potencial para elevar a sua presença digital.
+          </h1>
+
+          <p class="hero-subtitle reveal reveal-delay-2">
+            Trabalhamos com um número limitado de projetos de cada vez, criando páginas minimalistas e rápidas para empresas que já se destacam pela qualidade.
+          </p>
+
+          <div class="hero-actions reveal reveal-delay-3">
+            <a
+              href="https://wa.me/258855495166?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20a%20Barry%20Agency."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--framed"
+              id="hero-whatsapp-cta"
+            >
+              Conversar no WhatsApp
+              <svg class="btn__icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.25" />
+              </svg>
+            </a>
+
+            <a href="#processo" class="link-editorial" id="hero-process-link">
+              Ver como trabalhamos
+              <svg class="link-editorial__arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 3.5V12.5M8 12.5L4.5 9M8 12.5L11.5 9" stroke="currentColor" stroke-width="1.15" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="hero-footer-bar reveal reveal-delay-3">
+          <div class="hero-meta">
+            <span>Projetos Selecionados</span>
+            <span class="hero-meta__divider" aria-hidden="true"></span>
+            <span>Atendimento Direto</span>
+          </div>
+          <a href="#filosofia" class="hero-scroll-cue" aria-label="Explorar filosofia">
+            <span>Explorar</span>
+            <span class="hero-scroll-cue__line" aria-hidden="true"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FILOSOFIA / CURADORIA E SELEÇÃO -->
+    <section class="section" id="filosofia" aria-labelledby="filosofia-title">
+      <div class="container">
+        <div class="arch-frame philosophy-box reveal">
+          <span class="arch-corners" aria-hidden="true"></span>
+
+          <div class="philosophy-grid">
+            <div class="philosophy-heading">
+              <p class="eyebrow">Filosofia</p>
+              <h2 class="section-title" id="filosofia-title">Curadoria e Seleção</h2>
+            </div>
+
+            <p class="philosophy-text">
+              Não trabalhamos em massa. Analisamos avaliações, reputação e potencial de crescimento antes de iniciar cada projeto. O nosso foco é garantir que a presença online de um negócio esteja à altura da excelência que já entrega aos seus clientes.
+            </p>
+          </div>
+
+          <ol class="philosophy-pillars">
+            <li class="pillar reveal reveal-delay-1">
+              <span class="pillar__index">01</span>
+              <h3 class="pillar__title">Poucos projetos</h3>
+              <p class="pillar__desc">Atenção total a cada cliente.</p>
+            </li>
+            <li class="pillar reveal reveal-delay-2">
+              <span class="pillar__index">02</span>
+              <h3 class="pillar__title">Critério elevado</h3>
+              <p class="pillar__desc">Negócios com boa reputação.</p>
+            </li>
+            <li class="pillar reveal reveal-delay-3">
+              <span class="pillar__index">03</span>
+              <h3 class="pillar__title">Foco em conversão</h3>
+              <p class="pillar__desc">Clareza e contacto direto.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. O NOSSO TRABALHO (3 BLOCOS / CATÁLOGO) -->
+    <section class="section" id="servicos" aria-labelledby="servicos-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">Serviços</p>
+          <h2 class="section-title" id="servicos-title">O Nosso Trabalho</h2>
+        </div>
+
+        <div class="catalog-grid">
+          <article class="arch-frame arch-frame--interactive catalog-card reveal reveal-delay-1">
+            <span class="arch-corners" aria-hidden="true"></span>
+            <div class="catalog-card__top">
+              <span class="catalog-card__num">01</span>
+              <span class="catalog-card__rule" aria-hidden="true"></span>
+            </div>
+            <div class="catalog-card__body">
+              <h3 class="card-title">Curadoria e Seleção</h3>
+              <p class="catalog-card__desc">
+                Trabalhamos com poucos projetos de cada vez, selecionando apenas negócios bem avaliados e com potencial.
+              </p>
+            </div>
+          </article>
+
+          <article class="arch-frame arch-frame--interactive catalog-card reveal reveal-delay-2">
+            <span class="arch-corners" aria-hidden="true"></span>
+            <div class="catalog-card__top">
+              <span class="catalog-card__num">02</span>
+              <span class="catalog-card__rule" aria-hidden="true"></span>
+            </div>
+            <div class="catalog-card__body">
+              <h3 class="card-title">Criação de Landing Pages</h3>
+              <p class="catalog-card__desc">
+                Páginas minimalistas e rápidas, pensadas para transformar visitas em contactos no WhatsApp.
+              </p>
+            </div>
+          </article>
+
+          <article class="arch-frame arch-frame--interactive catalog-card reveal reveal-delay-3">
+            <span class="arch-corners" aria-hidden="true"></span>
+            <div class="catalog-card__top">
+              <span class="catalog-card__num">03</span>
+              <span class="catalog-card__rule" aria-hidden="true"></span>
+            </div>
+            <div class="catalog-card__body">
+              <h3 class="card-title">Prévia Real Sem Compromisso</h3>
+              <p class="catalog-card__desc">
+                Antes de qualquer decisão, apresentamos uma prévia funcional com a identidade do seu negócio.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PROCESSO (SIMPLES E DIRETO) -->
+    <section class="section" id="processo" aria-labelledby="processo-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">Processo</p>
+          <h2 class="section-title" id="processo-title">Simples e Direto</h2>
+        </div>
+
+        <ol class="process-list">
+          <li class="process-step reveal reveal-delay-1">
+            <span class="process-step__num" aria-hidden="true">01</span>
+            <h3 class="process-step__title">Seleção &amp; Análise</h3>
+            <p class="process-step__desc">
+              Identificamos o posicionamento, serviços e diferenciais do negócio.
+            </p>
+          </li>
+
+          <li class="process-step reveal reveal-delay-2">
+            <span class="process-step__num" aria-hidden="true">02</span>
+            <h3 class="process-step__title">Prévia Funcional</h3>
+            <p class="process-step__desc">
+              Construímos uma primeira versão real para avaliação, sem compromisso.
+            </p>
+          </li>
+
+          <li class="process-step reveal reveal-delay-3">
+            <span class="process-step__num" aria-hidden="true">03</span>
+            <h3 class="process-step__title">Publicação &amp; Suporte</h3>
+            <p class="process-step__desc">
+              Ajustamos os detalhes finais e colocamos a página no ar, otimizada para mobile e contacto rápido.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 6. FINAL CTA SECTION -->
+    <section class="section" id="contacto" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="arch-frame cta-panel reveal">
+          <span class="arch-corners" aria-hidden="true"></span>
+
+          <p class="eyebrow eyebrow--centered cta-panel__eyebrow">Contacto Direto</p>
+
+          <h2 class="section-title cta-panel__title" id="cta-title">
+            Pronto para elevar a imagem do seu negócio?
+          </h2>
+
+          <p class="cta-panel__subtitle">
+            Envie uma mensagem direta para analisarmos a disponibilidade para novos projetos.
+          </p>
+
+          <a
+            href="https://wa.me/258855495166"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--solid"
+            id="final-whatsapp-cta"
+          >
+            Contactar via WhatsApp
+            <svg class="btn__icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.25" />
+            </svg>
+          </a>
+
+          <p class="cta-panel__phone">WhatsApp: +258 85 549 5166</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; 2026 Barry Agency. Todos os direitos reservados.</p>
+
+      <div class="footer-actions">
+        <a
+          href="https://wa.me/258855495166"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-link"
+          id="footer-whatsapp-link"
+        >
+          WhatsApp
+          <svg width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.35" />
+          </svg>
+        </a>
+        <span class="footer-divider" aria-hidden="true"></span>
+        <button type="button" class="footer-link" id="back-to-top" aria-label="Voltar ao topo da página">
+          Voltar ao topo
+          <svg width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 12.5V3.5M8 3.5L4.5 7M8 3.5L11.5 7" stroke="currentColor" stroke-width="1.35" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
